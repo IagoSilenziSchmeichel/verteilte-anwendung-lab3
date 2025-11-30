@@ -1,6 +1,6 @@
 # Verteilte Anwendungen Übungsaufgabe 3
 
-Mögliche Punktzahl: 20 Punkte
+Mögliche Punktzahl: 10 Punkte
 
 ## Deadlines
 
@@ -26,13 +26,13 @@ d.h. für Benutzerdaten inkl. dem Kontostand und für abgeschlossene Bestellunge
 - Redis Distributed Cache: Der Distributed Cache wird zum Speichern von sich schnell ändernden
 sowie kurzlebigen Daten verwendet, d.h. für den Warenkorbinhalt der Benutzer.
 
-1.  **(2P)** Wie Sie sicherlich bereits festgestellt haben, lässt sich das Projekt nicht so einfach mittels ``$ mvn package`` bauen und mit ``$ java -jar target/verteilte-anwendung-runner.jar`` starten. Dies liegt zum Einen an der fehlenden Datenbank und zum Anderen an dem fehlenden Redis Server! Schreiben Sie daher ein Docker Compose File mit dem Sie das
+1.  **(1P)** Wie Sie sicherlich bereits festgestellt haben, lässt sich das Projekt nicht so einfach mittels ``$ mvn package`` bauen und mit ``$ java -jar target/verteilte-anwendung-runner.jar`` starten. Dies liegt zum Einen an der fehlenden Datenbank und zum Anderen an dem fehlenden Redis Server! Schreiben Sie daher ein Docker Compose File mit dem Sie das
 [offizielle Image der MySQL aus Docker Hub](https://hub.docker.com/_/mysql) sowie das
 [offizielle Image des Redis aus Docker Hub](https://hub.docker.com/_/redis)
 starten. Beachten Sie bitte die bereits vorhandenen Konfigurationen in der 
 [application.properties](src/main/resources/application.properties). Wenn Sie die MySQL und den Redis Server korrekt gestartet haben, dann sollten Sie das Projekt bauen und die Integrationstests ausführen können.
 
-2.  **(4P)** Eines der wichtigsten Aspekte einer Applikation im Internet ist die Sicherheit. Um auch diese Backend-Applikation vor Angreifern zu schützen, sollten Sie sämtliche Eingaben validieren. Dies kann auf unterschiedliche Arten geschehen. Nutzen Sie bitte vorrangig die BeanValidation und stellen Sie Sicher, dass folgende Richtlinien einghalten werden:
+2.  **(2P)** Eines der wichtigsten Aspekte einer Applikation im Internet ist die Sicherheit. Um auch diese Backend-Applikation vor Angreifern zu schützen, sollten Sie sämtliche Eingaben validieren. Dies kann auf unterschiedliche Arten geschehen. Nutzen Sie bitte vorrangig die BeanValidation und stellen Sie Sicher, dass folgende Richtlinien einghalten werden:
     - Ein Artikelname kann nicht länger als 255 Zeichen sein
     - Die Artikelnummer besteht aus 6 Zahlen, die durch ein Bindestrich getrennt sind (Beispiel: '1-2-3-4-5-6')
     - Der Peis muss immer zwischen 10 und 100 Euro liegen
@@ -41,7 +41,7 @@ starten. Beachten Sie bitte die bereits vorhandenen Konfigurationen in der
     Schreiben Sie bitte mindestens 5 Integrationstest mit RestAssured, 
     die die Validierung der Eingabedaten prüfen.
 
-3.  **(6P)** Implementieren Sie bitte die Warenkorbfunktionalität in
+3.  **(3P)** Implementieren Sie bitte die Warenkorbfunktionalität in
 [BasketResource](src/main/java/de/berlin/htw/boundary/BasketResource.java) und
 [BasketController](src/main/java/de/berlin/htw/control/BasketController.java).
 Entscheiden Sie sich für eine geeignete [Datenstruktur](https://redis.io/docs/data-types/),
@@ -54,14 +54,14 @@ D.h. wenn innerhalb von 2 Minuten keine Änderungen (Neue Artikel in den Warenko
 Ändern der Anzahl, Löschen eines Artikels) am Warenkorb durchgeführt werden,
 dann wird der gesamte Warenkorb eines Benutzers automatisch gelöscht.
 
-4.  **(2P)** Zusätzlich zu den Kundendaten sollen auch
+4.  **(1P)** Zusätzlich zu den Kundendaten sollen auch
 die abgeschlossenen Bestellungen in der MySQL gespeichert werden.
 Hierzu muss das bestehende Schema erweitert werden.
 Erstellen Sie daher ein weiteres 
 [Liquibase ChangeSet](https://docs.liquibase.com/concepts/changelogs/xml-format.html) in 
 [liquibase-changelog.xml](backend/src/main/resources/META-INF/liquibase-changelog.xml), dass das Speichern einer Bestellung ermöglicht.
 
-5.  **(6P)** Implementieren Sie bitte die Auftragserteilung in
+5.  **(3P)** Implementieren Sie bitte die Auftragserteilung in
 [BasketResource.checkout()](src/main/java/de/berlin/htw/boundary/BasketResource.java) 
 sowie das Abfragen der abgeschlossenen Bestellungen in
 [OrderResource](src/main/java/de/berlin/htw/boundary/OrderResource.java).
