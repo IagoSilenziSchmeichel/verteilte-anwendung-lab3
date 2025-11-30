@@ -4,8 +4,8 @@ Mögliche Punktzahl: 20 Punkte
 
 ## Deadlines
 
-- 1. Zug: 18.06.2025
-- 2. Zug: 17.06.2025 
+- 1. Zug: 18.12.2025
+- 2. Zug: 18.12.2025 
 
 ## Aufgabenstellung
 In dieser Aufgabe erhalten Sie eine vorkonfigurierte Backend-Application, die von einem Webshop als Warenkorb sowie zum Abschluss einer Bestellung genutzt werden soll.
