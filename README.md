@@ -44,7 +44,7 @@ starten. Beachten Sie bitte die bereits vorhandenen Konfigurationen in der
 3.  **(3P)** Implementieren Sie bitte die Warenkorbfunktionalität in
 [BasketResource](src/main/java/de/berlin/htw/boundary/BasketResource.java) und
 [BasketController](src/main/java/de/berlin/htw/control/BasketController.java).
-Entscheiden Sie sich für eine geeignete [Datenstruktur](https://redis.io/docs/data-types/),
+Entscheiden Sie sich für eine geeignete [Datenstruktur](https://redis.io/docs/latest/develop/data-types/),
 um die Artikel des Warenkorbs in Redis zu speichern.
 Stellen sie unbedingt sicher, dass die Nutzer nicht den Warenkorb anderer Nutzer sehen 
 oder überschreiben können.
