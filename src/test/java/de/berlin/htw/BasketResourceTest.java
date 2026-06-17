@@ -1,60 +1,114 @@
 package de.berlin.htw;
 
+import java.util.Map;
+
 import io.quarkus.redis.datasource.RedisDataSource;
-import io.quarkus.redis.datasource.value.ValueCommands;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import jakarta.inject.Inject;
 
 @QuarkusTest
-class BasketResourceTest {
+class BasketValidationTest {
 
     @Inject
     protected RedisDataSource redisDS;
-    
-    @Test
-    void testGetBasket() {
-        ValueCommands<String, Integer> countCommands = redisDS.value(Integer.class);
-        
-        given()
-            .log().all()
-            .when().header("X-User-Id", "2")
-            .get("/basket")
-            .then()
-            .log().all()
-            .statusCode(415);
-        
-        assertEquals(88, countCommands.get("TODO"));
+
+    @BeforeEach
+    void clearRedis() {
+        redisDS.flushall();
     }
 
     @Test
-    void testAddItem() {
+    void testRejectsProductNameLongerThan255Characters() {
         given()
-            .log().all()
-            .when().header("X-User-Id", "3")
-            .contentType(ContentType.JSON)
-            .post("/basket/anyID")
-            .then()
-            .log().all()
-            .statusCode(501);
+                .contentType(ContentType.JSON)
+                .body(validItem("1-2-3-4-5-6", "a".repeat(256), 1, 10f))
+                .when()
+                .header("X-User-Id", "3")
+                .post("/basket/1-2-3-4-5-6")
+                .then()
+                .statusCode(400);
     }
 
     @Test
-    void testCheckout() {
+    void testRejectsInvalidProductId() {
         given()
-            .log().all()
-            .when().header("X-User-Id", "4")
-            .post("/basket")
-            .then()
-            .log().all()
-            .statusCode(201)
-            .header("Location", "http://localhost:8081/hierFehltNoEtwas");
+                .contentType(ContentType.JSON)
+                .body(validItem("invalid", 1, 10f))
+                .when()
+                .header("X-User-Id", "3")
+                .post("/basket/invalid")
+                .then()
+                .statusCode(400);
     }
 
+    @Test
+    void testRejectsPriceBelowTenEuro() {
+        given()
+                .contentType(ContentType.JSON)
+                .body(validItem("1-2-3-4-5-6", 1, 9.99f))
+                .when()
+                .header("X-User-Id", "3")
+                .post("/basket/1-2-3-4-5-6")
+                .then()
+                .statusCode(400);
+    }
+
+    @Test
+    void testRejectsPriceAboveOneHundredEuro() {
+        given()
+                .contentType(ContentType.JSON)
+                .body(validItem("1-2-3-4-5-6", 1, 100.01f))
+                .when()
+                .header("X-User-Id", "3")
+                .post("/basket/1-2-3-4-5-6")
+                .then()
+                .statusCode(400);
+    }
+
+    @Test
+    void testRejectsBasketWithMoreThanTenItems() {
+        String userId = "3";
+
+        for (int i = 0; i < 10; i++) {
+            String productId = i + "-" + i + "-" + i + "-" + i + "-" + i + "-" + i;
+
+            given()
+                    .contentType(ContentType.JSON)
+                    .body(validItem(productId, 1, 10f))
+                    .when()
+                    .header("X-User-Id", userId)
+                    .post("/basket/" + productId)
+                    .then()
+                    .statusCode(201);
+        }
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(Map.of("count", 2))
+                .when()
+                .header("X-User-Id", userId)
+                .patch("/basket/9-9-9-9-9-9")
+                .then()
+                .statusCode(400);
+    }
+
+    private Map<String, Object> validItem(String productId, int count, float price) {
+        return validItem(productId, "Testprodukt", count, price);
+    }
+
+    private Map<String, Object> validItem(String productId, String productName, int count, float price) {
+        return Map.of(
+                "productId", productId,
+                "productName", productName,
+                "count", count,
+                "price", price
+        );
+    }
 }

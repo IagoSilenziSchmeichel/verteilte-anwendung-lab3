@@ -24,9 +24,11 @@ class OrderResourceTest {
         	.log().all()
         	.when().header("X-User-Id", "1")
         	.get("/orders")
-        	.then()
-        	.log().all()
-        	.statusCode(415);
+	        .then()
+	        .log().all()
+	        .statusCode(200)
+            .body("orders", org.hamcrest.Matchers.notNullValue())
+            .body("balance", org.hamcrest.Matchers.notNullValue());
     }
 
 }

@@ -56,4 +56,60 @@
         </insert>
     </changeSet>
 
+    <changeSet id="verteilte-anwendungen-0.0.3" author="alexander.stanik@htw-berlin.de">
+        <createTable tableName="CUSTOMER_ORDER">
+            <column name="ID" type="INT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="USER_ID" type="INT">
+                <constraints nullable="false" />
+            </column>
+            <column name="TOTAL" type="DECIMAL(10, 2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="CREATED_AT" type="timestamp" defaultValueComputed="current_timestamp">
+                <constraints nullable="false" />
+            </column>
+            <column name="MODIFIED_AT" type="timestamp" defaultValueComputed="current_timestamp">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+
+        <createTable tableName="ORDER_ITEM">
+            <column name="ID" type="INT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="ORDER_ID" type="INT">
+                <constraints nullable="false" />
+            </column>
+            <column name="PRODUCT_ID" type="varchar(11)">
+                <constraints nullable="false" />
+            </column>
+            <column name="PRODUCT_NAME" type="varchar(255)" />
+            <column name="ITEM_COUNT" type="INT">
+                <constraints nullable="false" />
+            </column>
+            <column name="PRICE" type="DECIMAL(10, 2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="CREATED_AT" type="timestamp" defaultValueComputed="current_timestamp">
+                <constraints nullable="false" />
+            </column>
+            <column name="MODIFIED_AT" type="timestamp" defaultValueComputed="current_timestamp">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="CUSTOMER_ORDER"
+                                 baseColumnNames="USER_ID"
+                                 constraintName="FK_CUSTOMER_ORDER_USER"
+                                 referencedTableName="USER"
+                                 referencedColumnNames="ID" />
+        <addForeignKeyConstraint baseTableName="ORDER_ITEM"
+                                 baseColumnNames="ORDER_ID"
+                                 constraintName="FK_ORDER_ITEM_ORDER"
+                                 referencedTableName="CUSTOMER_ORDER"
+                                 referencedColumnNames="ID" />
+    </changeSet>
+
 </databaseChangeLog>
