@@ -84,7 +84,6 @@ public class BasketController {
         if (!itemCommands.hexists(key, productId)) {
             throw new NotFoundException("Product not found in basket");
         }
-
         itemCommands.hdel(key, productId);
         final List<Item> items = findItems(principal);
         if (items.isEmpty()) {
@@ -117,6 +116,15 @@ public class BasketController {
         return toBasket(currentUser(principal), items);
     }
 
+    //Aufgabe 2 - nicht mehr als 10 items
+    private void validateBasket(final List<Item> items, final UserEntity user) {
+        if (items.stream().mapToInt(Item::getCount).sum() > MAX_ITEMS) {
+            throw new BadRequestException("Basket must not contain more than 10 items");
+        }
+        validateCovered(items, user);
+    }
+
+    //Aufgab5
     @Transactional
     public Order checkout(final Principal principal) {
         final UserEntity user = entityManager.find(UserEntity.class, currentUser(principal).getId(), LockModeType.PESSIMISTIC_WRITE);
@@ -146,13 +154,6 @@ public class BasketController {
         keyCommands.del(basketKey(principal));
 
         return toOrder(orderEntity);
-    }
-
-    private void validateBasket(final List<Item> items, final UserEntity user) {
-        if (items.stream().mapToInt(Item::getCount).sum() > MAX_ITEMS) {
-            throw new BadRequestException("Basket must not contain more than 10 items");
-        }
-        validateCovered(items, user);
     }
 
     private void validateCovered(final List<Item> items, final UserEntity user) {
@@ -202,10 +203,12 @@ public class BasketController {
     }
 
     private UserEntity currentUser(final Principal principal) {
+
         return (UserEntity) principal;
     }
 
     private String basketKey(final Principal principal) {
+
         return "basket:" + currentUser(principal).getId();
     }
 

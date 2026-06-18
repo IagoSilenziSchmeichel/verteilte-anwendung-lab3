@@ -5,8 +5,8 @@
 #
  -->
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet id="verteilte-anwendungen-0.0.1" author="alexander.stanik@htw-berlin.de">
         <createTable tableName="USER">
@@ -16,7 +16,7 @@
             <column name="NAME" type="varchar(255)">
                 <constraints nullable="false" />
             </column>
-            <column name="BALANCE" type="DECIMAL(10, 2)">
+            <column name="BALANCE" type="FLOAT">
                 <constraints nullable="false" />
             </column>
             <column name="CREATED_AT" type="timestamp" defaultValueComputed="current_timestamp">
@@ -30,29 +30,29 @@
 
     <changeSet id="verteilte-anwendungen-0.0.2" author="alexander.stanik@htw-berlin.de">
         <insert tableName="USER">
-            <column name="ID">1</column>    
-            <column name="NAME">Maximilian</column>    
-            <column name="BALANCE">120.30</column>    
+            <column name="ID">1</column>
+            <column name="NAME">Maximilian</column>
+            <column name="BALANCE">120.30</column>
         </insert>
         <insert tableName="USER">
-            <column name="ID">2</column>    
-            <column name="NAME">Mohamed</column>    
-            <column name="BALANCE">70.87</column>    
+            <column name="ID">2</column>
+            <column name="NAME">Mohamed</column>
+            <column name="BALANCE">70.87</column>
         </insert>
         <insert tableName="USER">
-            <column name="ID">3</column>    
-            <column name="NAME">Marcin</column>    
-            <column name="BALANCE">8920.06</column>    
+            <column name="ID">3</column>
+            <column name="NAME">Marcin</column>
+            <column name="BALANCE">8920.06</column>
         </insert>
         <insert tableName="USER">
-            <column name="ID">4</column>    
-            <column name="NAME">Mian</column>    
-            <column name="BALANCE">3150.00</column>    
+            <column name="ID">4</column>
+            <column name="NAME">Mian</column>
+            <column name="BALANCE">3150.00</column>
         </insert>
         <insert tableName="USER">
-            <column name="ID">5</column>    
-            <column name="NAME">Mandy</column>    
-            <column name="BALANCE">0.11</column>    
+            <column name="ID">5</column>
+            <column name="NAME">Mandy</column>
+            <column name="BALANCE">0.11</column>
         </insert>
     </changeSet>
 
@@ -64,7 +64,7 @@
             <column name="USER_ID" type="INT">
                 <constraints nullable="false" />
             </column>
-            <column name="TOTAL" type="DECIMAL(10, 2)">
+            <column name="TOTAL" type="FLOAT">
                 <constraints nullable="false" />
             </column>
             <column name="CREATED_AT" type="timestamp" defaultValueComputed="current_timestamp">
@@ -89,7 +89,7 @@
             <column name="ITEM_COUNT" type="INT">
                 <constraints nullable="false" />
             </column>
-            <column name="PRICE" type="DECIMAL(10, 2)">
+            <column name="PRICE" type="FLOAT">
                 <constraints nullable="false" />
             </column>
             <column name="CREATED_AT" type="timestamp" defaultValueComputed="current_timestamp">
